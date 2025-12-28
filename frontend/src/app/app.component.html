@@ -1,0 +1,89 @@
+<div class="container">
+  <header>
+    <h1>📋 Task Manager</h1>
+    <p>MEAN Stack CRUD Application</p>
+  </header>
+
+  <div *ngIf="error" class="error">
+    {{ error }}
+  </div>
+
+  <!-- Add Task Form -->
+  <section class="add-section">
+    <h2>Add New Task</h2>
+    <form (ngSubmit)="addTask()">
+      <input 
+        type="text" 
+        [(ngModel)]="newTask.title"
+        name="title"
+        placeholder="Task title"
+        class="input"
+      >
+      <textarea 
+        [(ngModel)]="newTask.description"
+        name="description"
+        placeholder="Task description (optional)"
+        class="input"
+        rows="3"
+      ></textarea>
+      <button type="submit" class="btn btn-add">Add Task</button>
+    </form>
+  </section>
+
+  <!-- Tasks List -->
+  <section class="tasks-section">
+    <h2>Tasks ({{ tasks.length }})</h2>
+
+    <div *ngIf="tasks.length === 0" class="empty">
+      No tasks yet. Create one!
+    </div>
+
+    <div *ngFor="let task of tasks" class="task-item" [class.completed]="task.completed">
+      <!-- View Mode -->
+      <div *ngIf="editingId !== task._id" class="task-view">
+        <div class="task-top">
+          <input 
+            type="checkbox" 
+            [checked]="task.completed"
+            (change)="toggleComplete(task)"
+            class="checkbox"
+          >
+          <h3 [class.strikethrough]="task.completed">{{ task.title }}</h3>
+        </div>
+        <p *ngIf="task.description" class="desc">{{ task.description }}</p>
+        <div class="actions">
+          <button (click)="startEdit(task)" class="btn btn-edit">Edit</button>
+          <button (click)="deleteTask(task._id)" class="btn btn-delete">Delete</button>
+        </div>
+      </div>
+
+      <!-- Edit Mode -->
+      <div *ngIf="editingId === task._id" class="task-edit">
+        <input 
+          type="text" 
+          [(ngModel)]="editingTask.title"
+          name="edit-title"
+          class="input"
+        >
+        <textarea 
+          [(ngModel)]="editingTask.description"
+          name="edit-desc"
+          class="input"
+          rows="3"
+        ></textarea>
+        <label class="checkbox-label">
+          <input 
+            type="checkbox"
+            [(ngModel)]="editingTask.completed"
+            name="edit-complete"
+          >
+          Completed
+        </label>
+        <div class="actions">
+          <button (click)="saveEdit()" class="btn btn-save">Save</button>
+          <button (click)="cancelEdit()" class="btn btn-cancel">Cancel</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
